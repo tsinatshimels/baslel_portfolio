@@ -4,29 +4,54 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Baslel Shimels — Video Editor & Motion Designer</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="Baslel Shimels — video editor, motion designer and graphic designer based in Ethiopia. Commercials, brand films, promos, short films and social content." />
+  <meta property="og:title" content="Baslel Shimels — Video Editor & Motion Designer" />
+  <meta property="og:description" content="Cinematic editing, promos, brand films and motion graphics." />
+  <meta property="og:image" content="photo_2026-10-15_22-12-33.jpg" />
+  <meta name="theme-color" content="#080b10" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Playfair+Display:wght@700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="is-loading">
 
-  <!-- CURSOR -->
+  <!-- PRELOADER: film-leader countdown -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="pre-half pre-top"></div>
+    <div class="pre-half pre-bottom"></div>
+    <div class="pre-leader">
+      <svg class="pre-ring" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="92" />
+        <circle cx="100" cy="100" r="72" />
+        <line x1="100" y1="0" x2="100" y2="200" />
+        <line x1="0" y1="100" x2="200" y2="100" />
+      </svg>
+      <div class="pre-sweep"></div>
+      <span class="pre-count" id="preCount">3</span>
+    </div>
+    <div class="pre-label">BASLEL SHIMELS · SHOWREEL</div>
+  </div>
+
+  <!-- GLOBAL FX -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
   <div class="cursor" id="cursor"></div>
-  <div class="cursor-follower" id="cursor-follower"></div>
+  <div class="cursor-follower" id="cursor-follower"><span class="cursor-label" id="cursorLabel"></span></div>
 
   <!-- NAV -->
   <nav class="nav" id="nav">
-    <div class="nav-logo">BS<span class="dot">.</span></div>
+    <a href="#home" class="nav-logo">BS<span class="dot">.</span></a>
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
+      <li><a href="#promos">Promos</a></li>
       <li><a href="#work">Work</a></li>
       <li><a href="#graphics">Graphics</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#certificates">Certificates</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <a href="#contact" class="nav-cta">Hire Me</a>
+    <a href="#contact" class="nav-cta magnetic">Hire Me</a>
     <button class="hamburger" id="hamburger" aria-label="Menu">
       <span></span><span></span><span></span>
     </button>
@@ -36,6 +61,7 @@
   <div class="mobile-menu" id="mobileMenu">
     <ul>
       <li><a href="#about" class="mobile-link">About</a></li>
+      <li><a href="#promos" class="mobile-link">Promos</a></li>
       <li><a href="#work" class="mobile-link">Work</a></li>
       <li><a href="#graphics" class="mobile-link">Graphics</a></li>
       <li><a href="#skills" class="mobile-link">Skills</a></li>
@@ -49,38 +75,50 @@
     <div class="hero-bg">
       <div class="film-strip film-strip-top"></div>
       <div class="film-strip film-strip-bottom"></div>
-      <div class="orb orb-1"></div>
-      <div class="orb orb-2"></div>
-      <div class="orb orb-3"></div>
+      <div class="orb orb-1" data-depth="40"></div>
+      <div class="orb orb-2" data-depth="-30"></div>
+      <div class="orb orb-3" data-depth="20"></div>
       <div class="grid-overlay"></div>
+      <div class="light-leak"></div>
     </div>
+
+    <!-- camera viewfinder HUD -->
+    <div class="hud" aria-hidden="true">
+      <span class="hud-corner hc-tl"></span><span class="hud-corner hc-tr"></span>
+      <span class="hud-corner hc-bl"></span><span class="hud-corner hc-br"></span>
+      <div class="hud-rec"><span class="rec-dot"></span>REC</div>
+      <div class="hud-tc" id="timecode">00:00:00:00</div>
+      <div class="hud-meta">4K · 24FPS · ISO 800</div>
+      <div class="hud-batt"><span></span></div>
+    </div>
+
     <div class="hero-content">
-      <div class="hero-badge">
+      <div class="hero-badge hero-in" style="--d:0">
         <span class="badge-dot"></span>
         Available for Freelance
       </div>
       <h1 class="hero-title">
-        <span class="line line-1">Baslel</span>
-        <span class="line line-2">Shimels</span>
+        <span class="line line-1" data-split>Baslel</span>
+        <span class="line line-2" data-split>Shimels</span>
       </h1>
-      <div class="hero-roles">
-        <span class="role active">Video Editor</span>
-        <span class="separator">·</span>
-        <span class="role">Motion Designer</span>
-        <span class="separator">·</span>
-        <span class="role">Visual Storyteller</span>
+      <div class="hero-roles hero-in" style="--d:6">
+        <span class="roles-prefix">I am a</span>
+        <span class="role-typer" id="roleTyper" data-roles="Video Editor|Motion Designer|Visual Storyteller|Graphic Designer">Video Editor</span><span class="typer-caret"></span>
       </div>
-      <p class="hero-desc">
+      <p class="hero-desc hero-in" style="--d:7">
         Crafting cinematic stories through the art of editing. 2+ years turning raw footage into compelling visual experiences that captivate audiences.
       </p>
-      <div class="hero-actions">
-        <a href="#work" class="btn btn-primary">
+      <div class="hero-actions hero-in" style="--d:8">
+        <a href="#work" class="btn btn-primary magnetic">
           <span>View My Work</span>
           <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
-        <a href="#contact" class="btn btn-ghost">Let's Talk</a>
+        <a href="#promos" class="btn btn-ghost magnetic">
+          <svg class="btn-play" viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+          <span>Watch Promos</span>
+        </a>
       </div>
-      <div class="hero-stats">
+      <div class="hero-stats hero-in" style="--d:9">
         <div class="stat">
           <span class="stat-num" data-target="2">0</span><span class="stat-plus">+</span>
           <span class="stat-label">Years Exp.</span>
@@ -97,17 +135,24 @@
         </div>
       </div>
     </div>
-    <div class="hero-visual">
-      <div class="avatar-frame">
+    <div class="hero-visual hero-in" style="--d:4">
+      <div class="avatar-frame" id="avatarFrame">
         <div class="avatar-ring ring-1"></div>
         <div class="avatar-ring ring-2"></div>
+        <svg class="avatar-orbit" viewBox="0 0 400 400" aria-hidden="true">
+          <defs><path id="orbitPath" d="M200,200 m-185,0 a185,185 0 1,1 370,0 a185,185 0 1,1 -370,0"/></defs>
+          <text><textPath href="#orbitPath">VIDEO EDITOR ✦ MOTION DESIGN ✦ COLOR GRADING ✦ STORYTELLING ✦ </textPath></text>
+        </svg>
         <div class="avatar-photo">
           <img src="photo_2026-10-15_22-12-33.jpg" alt="Baslel Shimels" />
         </div>
-        <div class="avatar-tag">
+        <div class="avatar-tag float-a">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
           Video Editor
         </div>
+        <div class="avatar-chip chip-pr float-b">Pr</div>
+        <div class="avatar-chip chip-ae float-c">Ae</div>
+        <div class="avatar-chip chip-ps float-a">Ps</div>
       </div>
     </div>
     <a href="#about" class="scroll-indicator">
@@ -116,25 +161,18 @@
     </a>
   </section>
 
-  <!-- TICKER -->
+  <!-- TICKER (speed reacts to scrolling) -->
   <div class="ticker-wrap">
-    <div class="ticker">
-      <span>Premiere Pro</span><span class="ticker-dot">●</span>
-      <span>After Effects</span><span class="ticker-dot">●</span>
-      <span>DaVinci Resolve</span><span class="ticker-dot">●</span>
-      <span>Photoshop</span><span class="ticker-dot">●</span>
-      <span>Illustrator</span><span class="ticker-dot">●</span>
-      <span>Color Grading</span><span class="ticker-dot">●</span>
-      <span>Motion Graphics</span><span class="ticker-dot">●</span>
-      <span>Sound Design</span><span class="ticker-dot">●</span>
-      <span>Premiere Pro</span><span class="ticker-dot">●</span>
-      <span>After Effects</span><span class="ticker-dot">●</span>
-      <span>DaVinci Resolve</span><span class="ticker-dot">●</span>
-      <span>Photoshop</span><span class="ticker-dot">●</span>
-      <span>Illustrator</span><span class="ticker-dot">●</span>
-      <span>Color Grading</span><span class="ticker-dot">●</span>
-      <span>Motion Graphics</span><span class="ticker-dot">●</span>
-      <span>Sound Design</span><span class="ticker-dot">●</span>
+    <div class="ticker" id="ticker">
+      <span>Premiere Pro</span><span class="ticker-dot">✦</span>
+      <span>After Effects</span><span class="ticker-dot">✦</span>
+      <span>DaVinci Resolve</span><span class="ticker-dot">✦</span>
+      <span>Photoshop</span><span class="ticker-dot">✦</span>
+      <span>Illustrator</span><span class="ticker-dot">✦</span>
+      <span>CapCut</span><span class="ticker-dot">✦</span>
+      <span>Color Grading</span><span class="ticker-dot">✦</span>
+      <span>Motion Graphics</span><span class="ticker-dot">✦</span>
+      <span>Sound Design</span><span class="ticker-dot">✦</span>
     </div>
   </div>
 
@@ -144,7 +182,7 @@
       <div class="section-label">About Me</div>
       <div class="about-grid">
         <div class="about-text" data-reveal>
-          <h2 class="section-title">I Turn Raw Footage Into <em>Cinematic Stories</em></h2>
+          <h2 class="section-title" data-words>I Turn Raw Footage Into <em>Cinematic Stories</em></h2>
           <p>Hey, I'm Baslel — a passionate video editor and graphic designer based in Ethiopia. With 2+ years of hands-on experience, I specialize in transforming ordinary footage into extraordinary visual narratives that move, inspire, and convert.</p>
           <p>I work with creators, brands, and businesses to bring their vision to life — from social media reels to full-length brand films. Every frame I touch is treated with intent, precision, and a cinematic eye.</p>
           <p>Certified in both video editing and graphic design, I bring a dual creative perspective that elevates production value beyond the edit.</p>
@@ -166,31 +204,31 @@
               Fast Turnaround, No Compromises
             </div>
           </div>
-          <a href="#contact" class="btn btn-primary">Work With Me</a>
+          <a href="#contact" class="btn btn-primary magnetic">Work With Me</a>
         </div>
         <div class="about-cards" data-reveal>
-          <div class="about-card card-passion">
+          <div class="about-card tilt card-passion">
             <div class="card-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
             </div>
             <h3>Passion-Driven</h3>
             <p>Every project gets my full creative energy, no matter the size.</p>
           </div>
-          <div class="about-card card-precision">
+          <div class="about-card tilt card-precision">
             <div class="card-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
             </div>
             <h3>Frame-Perfect</h3>
             <p>Obsessive attention to timing, pacing, and every single cut.</p>
           </div>
-          <div class="about-card card-deliver">
+          <div class="about-card tilt card-deliver">
             <div class="card-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
             </div>
             <h3>Always Delivering</h3>
             <p>Deadlines are sacred. Quality is never sacrificed for speed.</p>
           </div>
-          <div class="about-card card-grow">
+          <div class="about-card tilt card-grow">
             <div class="card-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
             </div>
@@ -202,194 +240,33 @@
     </div>
   </section>
 
-  <!-- WORK / PORTFOLIO -->
+  <!-- LATEST PROMOS (filled from works.js → promos) -->
+  <section class="promos section" id="promos">
+    <div class="promos-bg" aria-hidden="true">
+      <span class="promos-word">PROMO</span>
+    </div>
+    <div class="container">
+      <div class="section-label">New Release</div>
+      <div class="promos-header" data-reveal>
+        <h2 class="section-title" data-words>Latest <em>Promotional</em> Videos</h2>
+        <p class="promos-sub">Fresh off the timeline — tap to play.</p>
+      </div>
+      <div class="promos-stage" id="promosStage"></div>
+    </div>
+  </section>
+
+  <!-- WORK / PORTFOLIO (filled from works.js → works) -->
   <section class="work section" id="work">
     <div class="container">
       <div class="section-label">Portfolio</div>
       <div class="work-header" data-reveal>
-        <h2 class="section-title">Featured <em>Projects</em></h2>
-        <div class="filter-tabs">
-          <button class="filter-tab active" data-filter="all">All</button>
-          <button class="filter-tab" data-filter="commercial">Commercial</button>
-          <button class="filter-tab" data-filter="brand">Brand Film</button>
-          <button class="filter-tab" data-filter="shortfilm">Short Film</button>
-          <button class="filter-tab" data-filter="timeline">Film Timelines</button>
+        <h2 class="section-title" data-words>Featured <em>Projects</em></h2>
+        <div class="filter-tabs" id="filterTabs">
+          <span class="filter-pill" id="filterPill"></span>
         </div>
       </div>
-      <div class="projects-grid" id="projectsGrid">
-
-        <!-- Gym Promotion — wide -->
-        <div class="project-card project-card--wide" data-category="commercial" data-yt="-J_hjVsqkxY" data-title="Gym Promotion" data-reveal>
-          <div class="project-thumb">
-            <img class="project-yt-thumb" src="https://img.youtube.com/vi/-J_hjVsqkxY/maxresdefault.jpg" onerror="this.src='https://img.youtube.com/vi/-J_hjVsqkxY/hqdefault.jpg'" alt="Gym Promotion" loading="lazy" />
-            <div class="yt-play-btn">
-              <div class="yt-play-ring"></div>
-              <div class="yt-play-core">
-                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-              </div>
-            </div>
-            <div class="project-overlay">
-              <span class="project-type">Commercial</span>
-              <span class="yt-badge"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#000"/></svg> Watch on YouTube</span>
-            </div>
-            <div class="project-lens"></div>
-          </div>
-          <div class="project-info">
-            <h3>Gym Promotion</h3>
-            <p>High-energy commercial for a fitness brand — explosive cuts, dynamic motion graphics, and a driving pace that pumps up the audience.</p>
-            <div class="project-tags">
-              <span>Premiere Pro</span><span>Motion Graphics</span><span>Color Grading</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Brand Film 1 -->
-        <div class="project-card" data-category="brand" data-yt="EhThg0JgT9M" data-title="Brand Film" data-reveal>
-          <div class="project-thumb">
-            <img class="project-yt-thumb" src="https://img.youtube.com/vi/EhThg0JgT9M/maxresdefault.jpg" onerror="this.src='https://img.youtube.com/vi/EhThg0JgT9M/hqdefault.jpg'" alt="Brand Film" loading="lazy" />
-            <div class="yt-play-btn">
-              <div class="yt-play-ring"></div>
-              <div class="yt-play-core">
-                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-              </div>
-            </div>
-            <div class="project-overlay">
-              <span class="project-type">Brand Film</span>
-              <span class="yt-badge"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#000"/></svg> Watch</span>
-            </div>
-            <div class="project-lens"></div>
-          </div>
-          <div class="project-info">
-            <h3>Brand Film</h3>
-            <p>Cinematic brand story — narrative, b-roll, and emotion-driven editing to connect a brand with its audience.</p>
-            <div class="project-tags">
-              <span>DaVinci Resolve</span><span>Storytelling</span><span>Color Grade</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Brand Film 2 -->
-        <div class="project-card" data-category="brand" data-yt="9qBdSUXxHCo" data-title="Brand Film II" data-reveal>
-          <div class="project-thumb">
-            <img class="project-yt-thumb" src="https://img.youtube.com/vi/9qBdSUXxHCo/maxresdefault.jpg" onerror="this.src='https://img.youtube.com/vi/9qBdSUXxHCo/hqdefault.jpg'" alt="Brand Film II" loading="lazy" />
-            <div class="yt-play-btn">
-              <div class="yt-play-ring"></div>
-              <div class="yt-play-core">
-                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-              </div>
-            </div>
-            <div class="project-overlay">
-              <span class="project-type">Brand Film</span>
-              <span class="yt-badge"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#000"/></svg> Watch</span>
-            </div>
-            <div class="project-lens"></div>
-          </div>
-          <div class="project-info">
-            <h3>Brand Film II</h3>
-            <p>A second cinematic brand piece with bold visual identity, seamless transitions, and compelling audio design.</p>
-            <div class="project-tags">
-              <span>Premiere Pro</span><span>VFX</span><span>Sound Design</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- New Year Promotion — wide -->
-        <div class="project-card project-card--wide" data-category="commercial" data-yt="jYCiOZvOUtk" data-title="New Year Promotion" data-reveal>
-          <div class="project-thumb">
-            <img class="project-yt-thumb" src="https://img.youtube.com/vi/jYCiOZvOUtk/maxresdefault.jpg" onerror="this.src='https://img.youtube.com/vi/jYCiOZvOUtk/hqdefault.jpg'" alt="New Year Promotion" loading="lazy" />
-            <div class="yt-play-btn">
-              <div class="yt-play-ring"></div>
-              <div class="yt-play-core">
-                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-              </div>
-            </div>
-            <div class="project-overlay">
-              <span class="project-type">Commercial</span>
-              <span class="yt-badge"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#000"/></svg> Watch on YouTube</span>
-            </div>
-            <div class="project-lens"></div>
-          </div>
-          <div class="project-info">
-            <h3>New Year Promotion</h3>
-            <p>Festive promotional video blending celebratory energy with sharp editorial rhythm — optimized for maximum shareability and reach.</p>
-            <div class="project-tags">
-              <span>After Effects</span><span>Transitions</span><span>Motion Graphics</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Short Film — featured full width -->
-        <div class="project-card project-card--featured project-card--wide" data-category="shortfilm" data-yt="V2fiBog9YJM" data-title="Short Film" data-reveal>
-          <div class="project-thumb">
-            <img class="project-yt-thumb" src="https://img.youtube.com/vi/V2fiBog9YJM/maxresdefault.jpg" onerror="this.src='https://img.youtube.com/vi/V2fiBog9YJM/hqdefault.jpg'" alt="Short Film" loading="lazy" />
-            <div class="yt-play-btn yt-play-btn--large">
-              <div class="yt-play-ring"></div>
-              <div class="yt-play-core">
-                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-              </div>
-            </div>
-            <div class="project-overlay project-overlay--featured">
-              <span class="project-type project-type--featured">Short Film</span>
-              <span class="yt-badge"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#000"/></svg> Watch on YouTube</span>
-            </div>
-            <div class="project-lens"></div>
-            <div class="featured-label">Featured Work</div>
-          </div>
-          <div class="project-info project-info--featured">
-            <div class="project-info-inner">
-              <h3>Short Film</h3>
-              <p>A narrative-driven short film — demonstrating full storytelling mastery through direction of editing, emotional pacing, cinematic color work, and immersive sound design that pulls viewers into the world of the story.</p>
-              <div class="project-tags">
-                <span>Premiere Pro</span><span>DaVinci Resolve</span><span>Narrative</span><span>Cinematic</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Film Timelines -->
-        <div class="project-card project-card--timeline" data-category="timeline"
-             data-img="photo_3_2026-10-22_00-03-16.jpg"
-             data-gallery="photo_3_2026-10-22_00-03-16.jpg,timeline2 (1).jpg,timeline2 (2).jpg"
-             data-title="Film Timelines" data-reveal>
-          <div class="project-thumb">
-            <img class="project-yt-thumb tl-main-thumb" src="photo_3_2026-10-22_00-03-16.jpg" alt="Film Timelines" loading="lazy" />
-            <div class="timeline-zoom-btn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-            </div>
-            <div class="photo-count-badge">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-              3 Photos
-            </div>
-            <div class="project-overlay">
-              <span class="project-type">Film Timelines</span>
-              <span class="view-badge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                View All
-              </span>
-            </div>
-            <div class="project-lens"></div>
-          </div>
-          <div class="project-info">
-            <h3>Film Timelines</h3>
-            <p>Behind-the-scenes look at the editing process — complex multi-track timeline layouts showcasing professional workflow organisation.</p>
-            <div class="tl-strip">
-              <div class="tl-strip-item tl-active" data-tl-idx="0">
-                <img src="photo_3_2026-10-22_00-03-16.jpg" alt="Timeline 1" />
-              </div>
-              <div class="tl-strip-item" data-tl-idx="1">
-                <img src="timeline2 (1).jpg" alt="Timeline 2" />
-              </div>
-              <div class="tl-strip-item" data-tl-idx="2">
-                <img src="timeline2 (2).jpg" alt="Timeline 3" />
-              </div>
-            </div>
-            <div class="project-tags">
-              <span>Premiere Pro</span><span>Multi-track</span><span>Workflow</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
+      <div class="projects-grid" id="projectsGrid"></div>
+      <noscript><p>Please enable JavaScript to see the portfolio.</p></noscript>
     </div>
   </section>
 
@@ -413,87 +290,15 @@
     </div>
   </div>
 
-  <!-- GRAPHICS & BANNERS -->
+  <!-- GRAPHICS & BANNERS (filled from works.js → graphics) -->
   <section class="graphics section" id="graphics">
     <div class="container">
       <div class="section-label">Design Work</div>
       <div class="graphics-header" data-reveal>
-        <h2 class="section-title">Banners & <em>Graphics</em></h2>
+        <h2 class="section-title" data-words>Banners & <em>Graphics</em></h2>
         <p class="graphics-desc">Visual design work spanning brand banners, social media graphics, posters, and promotional materials.</p>
       </div>
-      <div class="graphics-grid" id="graphicsGrid">
-
-        <div class="graphic-item graphic-item--wide" data-index="0" data-reveal>
-          <img src="photo_1_2026-10-22_00-03-15.jpg" alt="Graphic Work 1" loading="lazy" />
-          <div class="graphic-overlay">
-            <button class="graphic-zoom" aria-label="View full size">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-            </button>
-            <span class="graphic-num">01</span>
-          </div>
-        </div>
-
-        <div class="graphic-item" data-index="1" data-reveal>
-          <img src="photo_2_2026-10-22_00-03-16.jpg" alt="Graphic Work 2" loading="lazy" />
-          <div class="graphic-overlay">
-            <button class="graphic-zoom" aria-label="View full size">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-            </button>
-            <span class="graphic-num">02</span>
-          </div>
-        </div>
-
-        <div class="graphic-item" data-index="2" data-reveal>
-          <img src="photo_4_2026-10-22_00-03-16.jpg" alt="Graphic Work 3" loading="lazy" />
-          <div class="graphic-overlay">
-            <button class="graphic-zoom" aria-label="View full size">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-            </button>
-            <span class="graphic-num">03</span>
-          </div>
-        </div>
-
-        <div class="graphic-item" data-index="3" data-reveal>
-          <img src="photo_5_2026-10-22_00-03-16.jpg" alt="Graphic Work 4" loading="lazy" />
-          <div class="graphic-overlay">
-            <button class="graphic-zoom" aria-label="View full size">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-            </button>
-            <span class="graphic-num">04</span>
-          </div>
-        </div>
-
-        <div class="graphic-item graphic-item--wide" data-index="4" data-reveal>
-          <img src="photo_6_2026-10-22_00-03-16.jpg" alt="Graphic Work 5" loading="lazy" />
-          <div class="graphic-overlay">
-            <button class="graphic-zoom" aria-label="View full size">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-            </button>
-            <span class="graphic-num">05</span>
-          </div>
-        </div>
-
-        <div class="graphic-item" data-index="5" data-reveal>
-          <img src="photo_7_2026-10-22_00-03-16.jpg" alt="Graphic Work 6" loading="lazy" />
-          <div class="graphic-overlay">
-            <button class="graphic-zoom" aria-label="View full size">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-            </button>
-            <span class="graphic-num">06</span>
-          </div>
-        </div>
-
-        <div class="graphic-item" data-index="6" data-reveal>
-          <img src="photo_8_2026-10-22_00-03-16.jpg" alt="Graphic Work 7" loading="lazy" />
-          <div class="graphic-overlay">
-            <button class="graphic-zoom" aria-label="View full size">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-            </button>
-            <span class="graphic-num">07</span>
-          </div>
-        </div>
-
-      </div>
+      <div class="graphics-grid" id="graphicsGrid"></div>
     </div>
   </section>
 
@@ -513,7 +318,7 @@
       <button class="glb-nav glb-next" id="glbNext" aria-label="Next">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
       </button>
-      <div class="glb-counter" id="glbCounter">1 / 8</div>
+      <div class="glb-counter" id="glbCounter">1 / 1</div>
     </div>
   </div>
 
@@ -522,7 +327,7 @@
     <div class="container">
       <div class="section-label">Expertise</div>
       <div class="skills-header" data-reveal>
-        <h2 class="section-title">Tools & <em>Skills</em></h2>
+        <h2 class="section-title" data-words>Tools & <em>Skills</em></h2>
       </div>
       <div class="skills-layout">
         <div class="skills-bars" data-reveal>
@@ -570,10 +375,10 @@
           </div>
           <div class="skill-item">
             <div class="skill-meta">
-              <span class="skill-name">Cup cut</span>
+              <span class="skill-name">CapCut</span>
               <span class="skill-pct">95%</span>
             </div>
-            <div class="skill-bar"><div class="skill-fill" data-width="95"></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
           </div>
         </div>
         <div class="skills-tags-section" data-reveal>
@@ -622,7 +427,7 @@
   <section class="certificates section" id="certificates">
     <div class="container">
       <div class="section-label">Credentials</div>
-      <h2 class="section-title" data-reveal>Certificates & <em>Achievements</em></h2>
+      <h2 class="section-title" data-reveal data-words>Certificates & <em>Achievements</em></h2>
       <div class="certs-layout">
 
         <!-- Real certificate image -->
@@ -646,7 +451,7 @@
 
         <!-- Info cards -->
         <div class="certs-info-col">
-          <div class="cert-card" data-reveal>
+          <div class="cert-card tilt" data-reveal>
             <div class="cert-icon">
               <svg viewBox="0 0 64 64" fill="none">
                 <circle cx="32" cy="32" r="28" stroke="url(#g1)" stroke-width="2"/>
@@ -677,7 +482,7 @@
             <div class="cert-badge">Verified</div>
           </div>
 
-          <div class="cert-card" data-reveal>
+          <div class="cert-card tilt" data-reveal>
             <div class="cert-icon">
               <svg viewBox="0 0 64 64" fill="none">
                 <circle cx="32" cy="32" r="28" stroke="url(#g3)" stroke-width="2"/>
@@ -727,7 +532,7 @@
   <section class="testimonials section" id="testimonials">
     <div class="container">
       <div class="section-label">Testimonials</div>
-      <h2 class="section-title" data-reveal>What Clients <em>Say</em></h2>
+      <h2 class="section-title" data-reveal data-words>What Clients <em>Say</em></h2>
       <div class="testimonials-track" id="testimonialsTrack">
         <div class="testimonial-card">
           <div class="stars">★★★★★</div>
@@ -768,7 +573,7 @@
       <div class="section-label">Get In Touch</div>
       <div class="contact-grid">
         <div class="contact-info" data-reveal>
-          <h2 class="section-title">Let's Create Something <em>Amazing</em></h2>
+          <h2 class="section-title" data-words>Let's Create Something <em>Amazing</em></h2>
           <p>Have a project in mind? Whether it's a quick social clip or a full-scale production, I'm ready to bring your vision to life. Let's talk.</p>
           <div class="contact-items">
             <a href="mailto:baslelshimels@gmail.com" class="contact-item">
@@ -857,7 +662,7 @@
               <label for="message">Tell Me About Your Project</label>
               <textarea id="message" name="message" rows="5" placeholder="Describe your project, timeline, and goals..." required></textarea>
             </div>
-            <button type="submit" class="btn btn-primary btn-full">
+            <button type="submit" class="btn btn-primary btn-full magnetic">
               <span>Send Message</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             </button>
@@ -888,18 +693,27 @@
         </div>
         <div class="footer-links">
           <a href="#about">About</a>
+          <a href="#promos">Promos</a>
           <a href="#work">Work</a>
           <a href="#skills">Skills</a>
           <a href="#contact">Contact</a>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© 2024 Baslel Shimels. All rights reserved.</p>
+        <p>© <span id="year">2026</span> Baslel Shimels. All rights reserved.</p>
         <p>Video Editor & Graphic Designer</p>
       </div>
     </div>
   </footer>
 
+
+  <!-- BACK TO TOP with scroll progress ring -->
+  <a href="#home" class="to-top" id="toTop" aria-label="Back to top">
+    <svg viewBox="0 0 48 48"><circle class="tt-track" cx="24" cy="24" r="21"/><circle class="tt-ring" id="ttRing" cx="24" cy="24" r="21"/></svg>
+    <svg class="tt-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+  </a>
+
+  <script src="works.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
